@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #faf8f3;
+  color: #0f1f33;
+  font-family: theme('fontFamily.sans');
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  /* 卡片 */
+  .card {
+    @apply bg-white rounded-xl2 border border-line shadow-card transition-all duration-200;
+  }
+  .card-hover {
+    @apply hover:shadow-cardHover hover:-translate-y-px;
+  }
+
+  /* 章节标题 */
+  .section-title {
+    @apply text-[15px] font-semibold text-ink-900 flex items-center gap-2;
+  }
+  .section-title::before {
+    content: '';
+    @apply inline-block w-1 h-4 rounded bg-brand-500;
+  }
+
+  /* 按钮 */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 h-9 rounded-md text-[13px] font-medium
+      transition-all duration-150 cursor-pointer select-none border;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-white border-brand-500 hover:bg-brand-600 hover:border-brand-600
+      active:bg-brand-700 shadow-sm;
+  }
+  .btn-ghost {
+    @apply btn bg-white text-ink-700 border-line hover:border-brand-300 hover:text-brand-600 hover:bg-brand-50;
+  }
+  .btn-soft {
+    @apply btn bg-brand-50 text-brand-700 border-brand-100 hover:bg-brand-100 hover:border-brand-200;
+  }
+
+  /* 输入 / 选择框 */
+  .input,
+  .select {
+    @apply h-9 px-3 rounded-md bg-white border border-line text-[13px] text-ink-900
+      placeholder:text-ink-300 outline-none transition-all duration-150;
+  }
+  .input:hover,
+  .select:hover {
+    @apply border-brand-300;
+  }
+  .input:focus,
+  .select:focus {
+    @apply border-brand-500 ring-2 ring-brand-100;
+  }
+
+  /* 标签 */
+  .tag {
+    @apply inline-flex items-center gap-1 px-2 h-6 rounded text-[12px] font-medium border;
+  }
+  .tag-high {
+    @apply tag;
+    background-color: rgba(220, 61, 67, 0.1);
+    color: #dc3d43;
+    border-color: rgba(220, 61, 67, 0.25);
+  }
+  .tag-mid {
+    @apply tag;
+    background-color: rgba(232, 155, 44, 0.12);
+    color: #b8791c;
+    border-color: rgba(232, 155, 44, 0.3);
+  }
+  .tag-low {
+    @apply tag;
+    background-color: rgba(58, 174, 103, 0.12);
+    color: #2e8a52;
+    border-color: rgba(58, 174, 103, 0.3);
+  }
+  .tag-info {
+    @apply tag border-brand-100;
+    background-color: #e8f1ff;
+    color: #1045ae;
+  }
+  .tag-neutral {
+    @apply tag bg-warm-100 text-ink-500 border-line;
+  }
+
+  /* 表格 */
+  .table-cell {
+    @apply px-4 py-3 text-[13px] text-ink-700 border-b border-line;
+  }
+  .table-head-cell {
+    @apply px-4 py-2.5 text-[12px] font-semibold text-ink-500 uppercase tracking-wide bg-warm-100
+      border-b border-line text-left whitespace-nowrap;
+  }
+
+  /* 导航项 */
+  .nav-item {
+    @apply relative flex items-center gap-2 px-3.5 h-10 rounded-md text-[13.5px] font-medium
+      text-white/70 transition-all duration-150 cursor-pointer;
+  }
+  .nav-item:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+  .nav-item-active {
+    @apply text-white;
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7d6ea;
+  border-radius: 8px;
+  border: 2px solid #faf8f3;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9cc4ff;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* G6 画布节点纹理（极淡） */
+.g6-bg-texture {
+  background-color: #fdfcfa;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(30, 102, 240, 0.07) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* 报告正文段落 */
+.para {
+  @apply text-[13px] text-ink-700 leading-[1.75] mb-3;
+}
+.para code {
+  @apply px-1.5 py-0.5 mx-0.5 rounded bg-warm-200 text-brand-700 text-[12px] font-mono;
+}
+
+/* 报告表格 */
+.report-table {
+  @apply w-full my-4 text-[13px] border-collapse;
+}
+.report-table th {
+  @apply table-head-cell;
+}
+.report-table td {
+  @apply px-4 py-2.5 text-ink-700 border-b border-line;
+}
+.report-table tbody tr {
+  @apply transition-colors hover:bg-brand-50/40;
+}
